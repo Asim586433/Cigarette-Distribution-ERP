@@ -128,11 +128,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
         }
         
-        .product-image i {
-            font-size: 4rem;
-            color: var(--gray);
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         
         .product-info {
@@ -177,6 +179,22 @@
         
         .btn-success:hover {
             background-color: #219653;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
         }
         
         /* Tables */
@@ -343,6 +361,7 @@
             left: 0;
             top: 0;
             padding-top: 2rem;
+            overflow-y: auto;
         }
         
         .admin-sidebar ul {
@@ -351,6 +370,7 @@
         
         .admin-sidebar ul li {
             padding: 1rem 1.5rem;
+            cursor: pointer;
         }
         
         .admin-sidebar ul li a {
@@ -394,6 +414,44 @@
         .tab-content.active {
             display: block;
         }
+        
+        /* Pricing tiers */
+        .pricing-tier {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+        }
+        
+        .tier-regular {
+            background-color: #e6f7ee;
+            color: var(--success);
+        }
+        
+        .tier-vip {
+            background-color: #fef5e6;
+            color: var(--warning);
+        }
+        
+        /* Chart container */
+        .chart-container {
+            height: 300px;
+            margin: 1.5rem 0;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Report format */
+        .report-format {
+            font-family: monospace;
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
     </style>
 </head>
 <body>
@@ -421,7 +479,7 @@
                 <div class="product-grid">
                     <div class="product-card">
                         <div class="product-image">
-                            <i class="fas fa-box"></i>
+                            <img src="https://i.ibb.co/gMYqr3hF/Marlboro-Red.jpg" alt="Marlboro-Red" border="0">
                         </div>
                         <div class="product-info">
                             <div class="product-title">Marlboro Red</div>
@@ -432,7 +490,7 @@
                     </div>
                     <div class="product-card">
                         <div class="product-image">
-                            <i class="fas fa-box"></i>
+                            <img src="https://i.ibb.co/N6qMWvgR/Camel-Blue.jpg" alt="Camel-Blue" border="0">
                         </div>
                         <div class="product-info">
                             <div class="product-title">Camel Blue</div>
@@ -443,7 +501,7 @@
                     </div>
                     <div class="product-card">
                         <div class="product-image">
-                            <i class="fas fa-box"></i>
+                           <img src="https://i.ibb.co/LDnTNwvm/Winston-White.jpg" alt="Winston-White" border="0">
                         </div>
                         <div class="product-info">
                             <div class="product-title">Winston White</div>
@@ -454,7 +512,7 @@
                     </div>
                     <div class="product-card">
                         <div class="product-image">
-                            <i class="fas fa-box"></i>
+                            <img src="https://i.ibb.co/5WPDqdgp/Parliament-Night.jpg" alt="Parliament-Night" border="0">
                         </div>
                         <div class="product-info">
                             <div class="product-title">Parliament Night</div>
@@ -513,6 +571,7 @@
                             <th>Items</th>
                             <th>Total</th>
                             <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -522,6 +581,7 @@
                             <td>3 items</td>
                             <td>$45.75</td>
                             <td><span class="badge badge-success">Delivered</span></td>
+                            <td><button class="btn">View Details</button></td>
                         </tr>
                         <tr>
                             <td>#12346</td>
@@ -529,6 +589,15 @@
                             <td>2 items</td>
                             <td>$29.50</td>
                             <td><span class="badge badge-warning">Processing</span></td>
+                            <td><button class="btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>#12347</td>
+                            <td>2023-10-20</td>
+                            <td>5 items</td>
+                            <td>$85.50</td>
+                            <td><span class="badge badge-warning">Out for Delivery</span></td>
+                            <td><button class="btn">Track Order</button></td>
                         </tr>
                     </tbody>
                 </table>
@@ -604,13 +673,13 @@
         <div class="admin-sidebar">
             <div class="logo" style="padding: 0 1.5rem; margin-bottom: 2rem;">Admin<span>Panel</span></div>
             <ul>
-                <li class="active"><a href="#" onclick="showAdminTab('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                <li><a href="#" onclick="showAdminTab('inventory')"><i class="fas fa-boxes"></i> Inventory</a></li>
-                <li><a href="#" onclick="showAdminTab('orders')"><i class="fas fa-shopping-cart"></i> Orders</a></li>
-                <li><a href="#" onclick="showAdminTab('drivers')"><i class="fas fa-truck"></i> Drivers</a></li>
-                <li><a href="#" onclick="showAdminTab('accounting')"><i class="fas fa-chart-line"></i> Accounting</a></li>
-                <li><a href="#" onclick="showAdminTab('reports')"><i class="fas fa-file-alt"></i> Reports</a></li>
-                <li><a href="#" onclick="toggleApp()"><i class="fas fa-sign-out-alt"></i> Back to Store</a></li>
+                <li class="active" onclick="showAdminTab('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</li>
+                <li onclick="showAdminTab('inventory')"><i class="fas fa-boxes"></i> Inventory</li>
+                <li onclick="showAdminTab('orders')"><i class="fas fa-shopping-cart"></i> Orders</li>
+                <li onclick="showAdminTab('drivers')"><i class="fas fa-truck"></i> Drivers</li>
+                <li onclick="showAdminTab('accounting')"><i class="fas fa-chart-line"></i> Accounting</li>
+                <li onclick="showAdminTab('reports')"><i class="fas fa-file-alt"></i> Reports</li>
+                <li onclick="toggleApp()"><i class="fas fa-sign-out-alt"></i> Back to Store</li>
             </ul>
         </div>
 
@@ -751,25 +820,284 @@
                 </table>
             </div>
 
-            <!-- Other admin tabs would go here with similar structure -->
+            <!-- Orders Tab -->
             <div id="orders" class="tab-content">
                 <h2>Order Management</h2>
-                <p>Order management content would go here...</p>
+                <div class="tabs">
+                    <div class="tab active" onclick="switchOrderTab('all-orders')">All Orders</div>
+                    <div class="tab" onclick="switchOrderTab('pending-orders')">Pending</div>
+                    <div class="tab" onclick="switchOrderTab('delivered-orders')">Delivered</div>
+                </div>
+                
+                <div id="all-orders" class="order-tab-content active">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#12347</td>
+                                <td>Jane Smith</td>
+                                <td>5 items</td>
+                                <td>$85.50</td>
+                                <td><span class="badge badge-warning">Processing</span></td>
+                                <td>
+                                    <button class="btn">View</button>
+                                    <button class="btn btn-success">Process</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#12346</td>
+                                <td>John Doe</td>
+                                <td>2 items</td>
+                                <td>$29.50</td>
+                                <td><span class="badge badge-success">Delivered</span></td>
+                                <td>
+                                    <button class="btn">View</button>
+                                    <button class="btn">Invoice</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="pending-orders" class="order-tab-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#12347</td>
+                                <td>Jane Smith</td>
+                                <td>5 items</td>
+                                <td>$85.50</td>
+                                <td><span class="badge badge-warning">Processing</span></td>
+                                <td>
+                                    <button class="btn">View</button>
+                                    <button class="btn btn-success">Process</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="delivered-orders" class="order-tab-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#12346</td>
+                                <td>John Doe</td>
+                                <td>2 items</td>
+                                <td>$29.50</td>
+                                <td><span class="badge badge-success">Delivered</span></td>
+                                <td>
+                                    <button class="btn">View</button>
+                                    <button class="btn">Invoice</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
+            <!-- Drivers Tab -->
             <div id="drivers" class="tab-content">
                 <h2>Driver Management</h2>
-                <p>Driver management content would go here...</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <button class="btn">Add New Driver</button>
+                    </div>
+                    <div>
+                        <input type="text" placeholder="Search drivers...">
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Driver ID</th>
+                            <th>Name</th>
+                            <th>Vehicle</th>
+                            <th>Assigned Orders</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>D001</td>
+                            <td>Michael Johnson</td>
+                            <td>Van #25</td>
+                            <td>3 orders</td>
+                            <td><span class="badge badge-success">Available</span></td>
+                            <td>
+                                <button class="btn">Assign Order</button>
+                                <button class="btn">View Schedule</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>D002</td>
+                            <td>Sarah Williams</td>
+                            <td>Van #18</td>
+                            <td>5 orders</td>
+                            <td><span class="badge badge-warning">On Delivery</span></td>
+                            <td>
+                                <button class="btn" disabled>Assign Order</button>
+                                <button class="btn">View Schedule</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>D003</td>
+                            <td>Robert Brown</td>
+                            <td>Van #07</td>
+                            <td>2 orders</td>
+                            <td><span class="badge badge-success">Available</span></td>
+                            <td>
+                                <button class="btn">Assign Order</button>
+                                <button class="btn">View Schedule</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Delivery Schedule</h3>
+                <div class="chart-container">
+                    <p>Delivery Route Visualization Would Appear Here</p>
+                </div>
             </div>
 
+            <!-- Accounting Tab -->
             <div id="accounting" class="tab-content">
                 <h2>Accounting</h2>
-                <p>Accounting content would go here...</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-title">Total Revenue</div>
+                        <div class="card-value">$12,845.75</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Total Expenses</div>
+                        <div class="card-value">$8,210.50</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Net Profit</div>
+                        <div class="card-value">$4,635.25</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Outstanding Payments</div>
+                        <div class="card-value">$1,245.75</div>
+                    </div>
+                </div>
+                
+                <h3>Profit & Loss Statement</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Sales</td>
+                            <td>$12,845.75</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td>Cost of Goods Sold</td>
+                            <td>$7,210.50</td>
+                            <td>56.1%</td>
+                        </tr>
+                        <tr>
+                            <td>Gross Profit</td>
+                            <td>$5,635.25</td>
+                            <td>43.9%</td>
+                        </tr>
+                        <tr>
+                            <td>Operating Expenses</td>
+                            <td>$1,000.00</td>
+                            <td>7.8%</td>
+                        </tr>
+                        <tr>
+                            <td>Net Profit</td>
+                            <td>$4,635.25</td>
+                            <td>36.1%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Revenue Trends</h3>
+                <div class="chart-container">
+                    <p>Revenue Chart Would Appear Here</p>
+                </div>
             </div>
 
+            <!-- Reports Tab -->
             <div id="reports" class="tab-content">
                 <h2>Reports</h2>
-                <p>MSAi reporting and other compliance reports would be generated here...</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-title">Sales Report</div>
+                        <div class="card-value">Generate</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Inventory Report</div>
+                        <div class="card-value">Generate</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">MSAi Compliance</div>
+                        <div class="card-value">Generate</div>
+                    </div>
+                </div>
+                
+                <h3>MSAi Compliance Report</h3>
+                <div class="form-group">
+                    <label for="report-date">Select Date Range</label>
+                    <input type="date" id="report-date">
+                </div>
+                
+                <button class="btn">Generate MSAi Report</button>
+                
+                <h4>Sample .TOB Report Format</h4>
+                <div class="report-format">
+                    <p>MSAi_REPORT|20231020|CID12345</p>
+                    <p>HEADER|CigaretteDistro|123456789|2023-10-01|2023-10-20</p>
+                    <p>PRODUCT|P001|Marlboro Red|100|10.00|1000.00</p>
+                    <p>PRODUCT|P002|Camel Blue|75|9.50|712.50</p>
+                    <p>PRODUCT|P003|Winston White|50|8.75|437.50</p>
+                    <p>SUMMARY|3|225|2150.00</p>
+                    <p>FOOTER|END</p>
+                </div>
+                
+                <h3>Export Options</h3>
+                <button class="btn">Export as CSV</button>
+                <button class="btn">Export as Excel</button>
+                <button class="btn">Export as .TOB</button>
             </div>
         </div>
     </div>
@@ -818,8 +1146,29 @@
                 item.classList.remove('active');
             });
             
-            // This would need more logic to match the tab with the sidebar item
-            event.target.parentElement.classList.add('active');
+            // Find the clicked item and mark it as active
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Switch between order tabs
+        function switchOrderTab(tabId) {
+            // Hide all order tab contents
+            const orderTabs = document.querySelectorAll('.order-tab-content');
+            orderTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected order tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update active order tab
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Find the clicked tab and mark it as active
+            event.currentTarget.classList.add('active');
         }
         
         // Initialize the app
