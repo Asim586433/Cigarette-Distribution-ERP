@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cigarette Distribution ERP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+        
+        .section {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            border: 1px solid var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            height: 180px;
+            background-color: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-image i {
+            font-size: 4rem;
+            color: var(--gray);
+        }
+        
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-stock {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-title {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Status badges */
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: #e6f7ee;
+            color: var(--success);
+        }
+        
+        .badge-warning {
+            background-color: #fef5e6;
+            color: var(--warning);
+        }
+        
+        .badge-danger {
+            background-color: #fde9e7;
+            color: var(--danger);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+        
+        /* PWA specific styles */
+        .app-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .back-button {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+        }
+        
+        /* Admin specific styles */
+        .admin-sidebar {
+            background-color: var(--dark);
+            color: white;
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 2rem;
+        }
+        
+        .admin-sidebar ul {
+            list-style: none;
+        }
+        
+        .admin-sidebar ul li {
+            padding: 1rem 1.5rem;
+        }
+        
+        .admin-sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .admin-sidebar ul li.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+        
+        /* Tabs for admin interface */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--accent);
+            color: var(--accent);
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Customer PWA Frontend -->
+    <div id="customer-app">
+        <header>
+            <div class="container header-content">
+                <div class="logo">Cigarette<span>Distro</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('products')">Products</a></li>
+                        <li><a href="#" onclick="showSection('cart')">Cart</a></li>
+                        <li><a href="#" onclick="showSection('orders')">Orders</a></li>
+                        <li><a href="#" onclick="showSection('account')">Account</a></li>
+                        <li><a href="#" onclick="toggleApp()">Admin Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container main-content">
+            <!-- Products Section -->
+            <section id="products" class="section active">
+                <h2>Our Products</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Marlboro Red</div>
+                            <div class="product-price">$10.00</div>
+                            <div class="product-stock">In Stock: 100 units</div>
+                            <button class="btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Camel Blue</div>
+                            <div class="product-price">$9.50</div>
+                            <div class="product-stock">In Stock: 75 units</div>
+                            <button class="btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Winston White</div>
+                            <div class="product-price">$8.75</div>
+                            <div class="product-stock">In Stock: 50 units</div>
+                            <button class="btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">Parliament Night</div>
+                            <div class="product-price">$11.25</div>
+                            <div class="product-stock">In Stock: 120 units</div>
+                            <button class="btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <section id="cart" class="section">
+                <h2>Shopping Cart</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Marlboro Red</td>
+                            <td>$10.00</td>
+                            <td>2</td>
+                            <td>$20.00</td>
+                            <td><button class="btn btn-danger">Remove</button></td>
+                        </tr>
+                        <tr>
+                            <td>Camel Blue</td>
+                            <td>$9.50</td>
+                            <td>1</td>
+                            <td>$9.50</td>
+                            <td><button class="btn btn-danger">Remove</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="text-align: right; margin-top: 1rem;">
+                    <h3>Total: $29.50</h3>
+                    <button class="btn btn-success">Proceed to Checkout</button>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="section">
+                <h2>Order History</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#12345</td>
+                            <td>2023-10-15</td>
+                            <td>3 items</td>
+                            <td>$45.75</td>
+                            <td><span class="badge badge-success">Delivered</span></td>
+                        </tr>
+                        <tr>
+                            <td>#12346</td>
+                            <td>2023-10-18</td>
+                            <td>2 items</td>
+                            <td>$29.50</td>
+                            <td><span class="badge badge-warning">Processing</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Account Section -->
+            <section id="account" class="section">
+                <h2>Account Management</h2>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-title">Customer Since</div>
+                        <div class="card-value">Jan 2023</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Total Orders</div>
+                        <div class="card-value">12</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Loyalty Tier</div>
+                        <div class="card-value">VIP</div>
+                    </div>
+                </div>
+                
+                <h3>Personal Information</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" value="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" value="(555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address">123 Main St, Anytown, USA</textarea>
+                    </div>
+                    <button type="submit" class="btn">Update Information</button>
+                </form>
+            </section>
+        </div>
+
+        <footer>
+            <div class="container footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We are a premium cigarette distribution company providing quality products to retailers across the region.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Email: support@cigarettedistro.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Business Hours</h3>
+                    <p>Mon-Fri: 9am - 6pm</p>
+                    <p>Sat: 10am - 4pm</p>
+                    <p>Sun: Closed</p>
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <p>&copy; 2023 CigaretteDistro. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Panel Backend -->
+    <div id="admin-app" style="display: none;">
+        <div class="admin-sidebar">
+            <div class="logo" style="padding: 0 1.5rem; margin-bottom: 2rem;">Admin<span>Panel</span></div>
+            <ul>
+                <li class="active"><a href="#" onclick="showAdminTab('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" onclick="showAdminTab('inventory')"><i class="fas fa-boxes"></i> Inventory</a></li>
+                <li><a href="#" onclick="showAdminTab('orders')"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                <li><a href="#" onclick="showAdminTab('drivers')"><i class="fas fa-truck"></i> Drivers</a></li>
+                <li><a href="#" onclick="showAdminTab('accounting')"><i class="fas fa-chart-line"></i> Accounting</a></li>
+                <li><a href="#" onclick="showAdminTab('reports')"><i class="fas fa-file-alt"></i> Reports</a></li>
+                <li><a href="#" onclick="toggleApp()"><i class="fas fa-sign-out-alt"></i> Back to Store</a></li>
+            </ul>
+        </div>
+
+        <div class="admin-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>Admin Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-title">Total Products</div>
+                        <div class="card-value">24</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Pending Orders</div>
+                        <div class="card-value">8</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Today's Revenue</div>
+                        <div class="card-value">$1,245.75</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Low Stock Items</div>
+                        <div class="card-value">3</div>
+                    </div>
+                </div>
+
+                <h3>Recent Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#12347</td>
+                            <td>Jane Smith</td>
+                            <td>$85.50</td>
+                            <td><span class="badge badge-warning">Processing</span></td>
+                            <td>2023-10-20</td>
+                        </tr>
+                        <tr>
+                            <td>#12346</td>
+                            <td>John Doe</td>
+                            <td>$29.50</td>
+                            <td><span class="badge badge-success">Delivered</span></td>
+                            <td>2023-10-18</td>
+                        </tr>
+                        <tr>
+                            <td>#12345</td>
+                            <td>Robert Johnson</td>
+                            <td>$45.75</td>
+                            <td><span class="badge badge-success">Delivered</span></td>
+                            <td>2023-10-15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Inventory Tab -->
+            <div id="inventory" class="tab-content">
+                <h2>Inventory Management</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div>
+                        <button class="btn">Add New Product</button>
+                    </div>
+                    <div>
+                        <input type="text" placeholder="Search products...">
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>P001</td>
+                            <td>Marlboro Red</td>
+                            <td>Premium</td>
+                            <td>100</td>
+                            <td>$10.00</td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td>
+                                <button class="btn">Edit</button>
+                                <button class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>P002</td>
+                            <td>Camel Blue</td>
+                            <td>Standard</td>
+                            <td>75</td>
+                            <td>$9.50</td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td>
+                                <button class="btn">Edit</button>
+                                <button class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>P003</td>
+                            <td>Winston White</td>
+                            <td>Economy</td>
+                            <td>12</td>
+                            <td>$8.75</td>
+                            <td><span class="badge badge-warning">Low Stock</span></td>
+                            <td>
+                                <button class="btn">Edit</button>
+                                <button class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>P004</td>
+                            <td>Parliament Night</td>
+                            <td>Premium</td>
+                            <td>120</td>
+                            <td>$11.25</td>
+                            <td><span class="badge badge-success">In Stock</span></td>
+                            <td>
+                                <button class="btn">Edit</button>
+                                <button class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Other admin tabs would go here with similar structure -->
+            <div id="orders" class="tab-content">
+                <h2>Order Management</h2>
+                <p>Order management content would go here...</p>
+            </div>
+
+            <div id="drivers" class="tab-content">
+                <h2>Driver Management</h2>
+                <p>Driver management content would go here...</p>
+            </div>
+
+            <div id="accounting" class="tab-content">
+                <h2>Accounting</h2>
+                <p>Accounting content would go here...</p>
+            </div>
+
+            <div id="reports" class="tab-content">
+                <h2>Reports</h2>
+                <p>MSAi reporting and other compliance reports would be generated here...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between customer and admin views
+        function toggleApp() {
+            const customerApp = document.getElementById('customer-app');
+            const adminApp = document.getElementById('admin-app');
+            
+            if (customerApp.style.display === 'none') {
+                customerApp.style.display = 'block';
+                adminApp.style.display = 'none';
+            } else {
+                customerApp.style.display = 'none';
+                adminApp.style.display = 'block';
+            }
+        }
+        
+        // Show specific section in customer app
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('#customer-app .section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+        }
+        
+        // Show specific tab in admin app
+        function showAdminTab(tabId) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update active tab in sidebar
+            const sidebarItems = document.querySelectorAll('.admin-sidebar ul li');
+            sidebarItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // This would need more logic to match the tab with the sidebar item
+            event.target.parentElement.classList.add('active');
+        }
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('products');
+        });
+    </script>
+</body>
+</html>
